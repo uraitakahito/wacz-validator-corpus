@@ -1,0 +1,25 @@
+// roster（uraitakahito/roster）の担当が push するときの設定。書いていない欄は既定のまま。
+{
+  // roster push が、push の前に流す確かめ（書き方は roster の docs-site の設定のページの「push の前の確かめ」）。
+  // CI（check.yml・docs.yml）の中で、通信に依らず手元で流せる物。
+  // 入れない物: check.yml の lock の検査（registry）・docs.yml の deploy（tag の公開）。fixtures の LFS の実体は、どの確かめも読まない。
+  // 要る用意（worktree を作ったら、roster push の前に）: npm ci --prefix docs-site（root に package.json は無い）。無いと、コードに依らず確かめが落ちる。
+  "push": {
+    "checks": [
+      {
+        "name": "manifest",
+        "run": ["node", "scripts/check-manifest.mjs"],
+      },
+      {
+        // docs.yml の build と、出力の base の検査（tag の時にしか CI で流れないので、ここで見る）。
+        "name": "site",
+        "run": ["npm", "--prefix", "docs-site", "run", "build"],
+      },
+      {
+        // site の出力を読む（確かめは並びの順に流れる。site が落ちれば、どのみち push しない）。
+        "name": "site-base-urls",
+        "run": ["node", "scripts/check-base-urls.mjs", "docs-site/dist", "/wacz-validator-corpus"],
+      },
+    ],
+  },
+}
