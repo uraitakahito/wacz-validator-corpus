@@ -13,7 +13,12 @@
       {
         // docs.yml の build と、出力の base の検査（tag の時にしか CI で流れないので、ここで見る）。
         "name": "site",
-        "run": ["sh", "-c", "npm --prefix docs-site run build && node scripts/check-base-urls.mjs docs-site/dist /wacz-validator-corpus"],
+        "run": ["npm", "--prefix", "docs-site", "run", "build"],
+      },
+      {
+        // site の出力を読む（確かめは並びの順に流れる。site が落ちれば、どのみち push しない）。
+        "name": "site-base-urls",
+        "run": ["node", "scripts/check-base-urls.mjs", "docs-site/dist", "/wacz-validator-corpus"],
       },
     ],
   },
