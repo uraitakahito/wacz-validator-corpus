@@ -916,7 +916,7 @@
     },
     {
       "file": "fixtures/warc11-version-1-0.wacz",
-      "description": "WARC の記録が WARC/1.0 を名乗る (1.1 の決まりで見て版を告げる。spec で warning)",
+      "description": "WARC の記録が WARC/1.0 を名乗る (1.1 の決まりで見てバージョンを告げる。spec で warning)",
       "$schema": null,
       "byProfile": {
         "spec": {

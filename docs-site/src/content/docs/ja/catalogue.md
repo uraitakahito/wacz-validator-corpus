@@ -45,7 +45,7 @@ corpus の `manifest.json` から `corpus:docs` が生成します。再生成�
 | `datapackage-digest-bad-hash.wacz` | datapackage-digest.json の hash が datapackage.json と不一致 — error | — | `datapackage/digest` (error) | 1 |
 | `reserved-dir-extra-file.wacz` | 予約ディレクトリ archive/ に異物ファイル(archive/notes.txt)— MUST NOT | — | `wacz/reserved-dirs-clean` (warning), `datapackage/resources-complete` (warning) | 0 |
 | `datapackage-orphan-file.wacz` | resources に未宣言の孤児ファイル(extra.bin)— MUST | — | `datapackage/resources-complete` (warning) | 0 |
-| `warc11-version-1-0.wacz` | WARC の記録が WARC/1.0 を名乗る (1.1 の決まりで見て版を告げる。spec で warning) | — | `warc/record-structure` (warning) | 0 |
+| `warc11-version-1-0.wacz` | WARC の記録が WARC/1.0 を名乗る (1.1 の決まりで見てバージョンを告げる。spec で warning) | — | `warc/record-structure` (warning) | 0 |
 | `warc11-lf-line-endings.wacz` | WARC の記録の見出しの行が CRLF でなく LF で終わる — error | — | `warc/record-structure` (error) | 1 |
 | `warc11-content-length-mismatch.wacz` | warcinfo の Content-Length が block の実体と合わない — error | — | `warc/record-structure` (error) | 1 |
 | `warc11-missing-record-id.wacz` | warcinfo に WARC-Record-ID が無い (spec で warning) | — | `warc/mandatory-fields` (warning) | 0 |
